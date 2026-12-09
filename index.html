@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ابتدائية المنار القرآنية ذكـور - تقييم التلاميذ والأقساط</title>
+    <title>منصة مدرسة المنار القرآنية - تقييم التلاميذ والأقساط</title>
     <!-- استيراد خط Tajawal و Cairo من Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -149,14 +149,14 @@
                     </div>
                     <div>
                         <div class="flex flex-wrap items-center gap-2">
-                            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">مدرسة المنار القرآنية</h1>
+                            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">ابتدائية المنار القرآنية ذكـور</h1>
                             <span class="px-2.5 py-0.5 text-xs font-bold bg-amber-500 text-emerald-950 rounded-full shadow-sm">منصة التقييم والأقساط</span>
                             <span id="active-session-badge" class="px-2.5 py-0.5 text-xs font-bold bg-emerald-950/80 text-amber-300 border border-amber-400/40 rounded-full">
-                                <i class="fa-solid fa-door-open ml-1"></i>بوابة الدخول
+                                <i class="fa-solid fa-chalkboard-user ml-1"></i>بوابة الأساتذة
                             </span>
                         </div>
                         <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-emerald-100 mt-1">
-                            <span id="header-context-info"><i class="fa-solid fa-circle-nodes text-amber-400 ml-1.5"></i>اختر واجهة الدخول (واجهة المشرف أو واجهة الأستاذ بالكود الخاص)</span>
+                            <span id="header-context-info"><i class="fa-solid fa-circle-nodes text-amber-400 ml-1.5"></i>اختر اسمك أو أدخل الكود الخاص بك للدخول إلى قسمك</span>
                             <span class="text-xs bg-emerald-950/60 px-2 py-0.5 rounded text-emerald-200 border border-emerald-700/50">
                                 <i class="fa-solid fa-floppy-disk text-emerald-400 ml-1"></i>حفظ تلقائي نشط
                             </span>
@@ -166,12 +166,6 @@
 
                 <!-- أزرار التحكم حسب الواجهة النشطة -->
                 <div class="flex flex-wrap items-center gap-2">
-                    <!-- أزرار تبديل سريعة في بوابة الدخول -->
-                    <button id="btn-nav-portal" onclick="switchRolePortal('portal')" class="hidden px-3.5 py-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold rounded-xl text-sm transition flex items-center gap-2 cursor-pointer">
-                        <i class="fa-solid fa-house"></i>
-                        <span>بوابة الدخول الرئيسية</span>
-                    </button>
-
                     <!-- أزرار خاصة بواجهة المشرف -->
                     <div id="supervisor-header-actions" class="hidden flex flex-wrap items-center gap-2">
                         <div class="inline-flex items-center gap-1.5 bg-emerald-950/60 border border-amber-400/40 rounded-xl px-2 py-1">
@@ -240,84 +234,127 @@
     </header>
 
     <!-- ===================================================================== -->
-    <!-- الواجهة 0: بوابة الدخول الرئيسية (الاختيار بين واجهة المشرف وواجهة الأستاذ) -->
+    <!-- الرابط 1: بوابة دخول المشرف المستقلة (?portal=supervisor) -->
     <!-- ===================================================================== -->
-    <section id="portal-landing-view" class="no-print max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div class="text-center mb-10">
-            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-900 font-bold text-xs mb-3 border border-emerald-200">
-                <i class="fa-solid fa-mosque text-amber-600"></i> النظام التربوي الرقمي لمدرسة المنار القرآنية
-            </span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-emerald-950">مرحباً بكم في منصة التقييم ومتابعة الأقساط</h2>
-            <p class="text-slate-600 mt-2 max-w-2xl mx-auto text-sm sm:text-base">
-                يرجى اختيار الواجهة المناسبة للدخول: <strong>واجهة المشرف العام</strong> لإدارة الأساتذة والأقسام وضبط المرجع والأوزان لكل قسم، أو <strong>واجهة الأستاذ</strong> للدخول بالكود الخاص وتعبئة التقييمات.
-            </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <!-- بطاقة دخول المشرف العام -->
-            <div class="bg-white rounded-3xl shadow-md border-2 border-emerald-900/15 hover:border-emerald-700 transition p-7 flex flex-col justify-between">
-                <div>
-                    <div class="w-14 h-14 rounded-2xl bg-emerald-900 text-amber-400 flex items-center justify-center text-2xl mb-5 shadow-md">
-                        <i class="fa-solid fa-user-shield"></i>
-                    </div>
-                    <h3 class="text-xl font-extrabold text-emerald-950">1. واجهة المشرف على المنصة</h3>
-                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">
-                        مخصصة لإدارة المدرسة والمشرف التربوي للقيام بالمهام التالية:
-                    </p>
-                    <ul class="mt-4 space-y-2 text-xs text-slate-700 font-medium">
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-600"></i> تنزيل الأساتذة مع أقسامهم وقوائم تلاميذهم وتوليد الكود الخاص لكل أستاذ.</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-600"></i> ضبط إعدادات المرجع والأوزان وتوزيع النقاط والهدف المرجعي <strong>لكل قسم على حدة</strong>.</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-600"></i> رفع شعار المدرسة الرسمي ومزامنة البيانات مع السحابة ومعاينة كشوف الأقسام.</li>
-                    </ul>
-                </div>
-
-                <form onsubmit="handleSupervisorLogin(event)" class="mt-6 pt-5 border-t border-slate-100 space-y-3">
-                    <label class="block text-xs font-bold text-slate-700">رمز دخول المشرف العام (الافتراضي: <code class="bg-slate-100 px-1.5 py-0.5 rounded text-emerald-900">ADMIN-2026</code>)</label>
-                    <div class="flex gap-2">
-                        <input type="password" id="supervisor-pin-input" required placeholder="أدخل رمز المشرف..." class="flex-1 px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl font-mono text-sm font-bold focus:ring-2 focus:ring-emerald-600 focus:outline-none">
-                        <button type="submit" class="px-5 py-2.5 bg-emerald-900 hover:bg-emerald-800 text-white font-bold rounded-xl text-sm transition flex items-center gap-2 cursor-pointer shrink-0">
-                            <span>دخول المشرف</span>
-                            <i class="fa-solid fa-arrow-left text-amber-300"></i>
-                        </button>
-                    </div>
-                </form>
+    <section id="supervisor-login-view" class="no-print hidden max-w-lg mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="bg-white rounded-3xl shadow-lg border-2 border-emerald-900/20 p-8">
+            <div class="w-16 h-16 rounded-2xl bg-emerald-900 text-amber-400 flex items-center justify-center text-3xl mx-auto mb-5 shadow-md">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+            <div class="text-center mb-6">
+                <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 font-bold text-xs">الرابط الإداري الخاص بالمشرف</span>
+                <h2 class="text-2xl font-extrabold text-emerald-950 mt-2">بوابة المشرف على المنصة</h2>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1.5">
+                    أدخل رمز المشرف العام لإدارة الأساتذة والأقسام وضبط المرجع والأوزان والهدف المرجعي لكل قسم.
+                </p>
             </div>
 
-            <!-- بطاقة دخول الأستاذ بالكود الخاص -->
-            <div class="bg-white rounded-3xl shadow-md border-2 border-amber-500/25 hover:border-amber-500 transition p-7 flex flex-col justify-between">
+            <form onsubmit="handleSupervisorLogin(event)" class="space-y-4">
                 <div>
-                    <div class="w-14 h-14 rounded-2xl bg-amber-500 text-emerald-950 flex items-center justify-center text-2xl mb-5 shadow-md">
-                        <i class="fa-solid fa-chalkboard-user"></i>
-                    </div>
-                    <h3 class="text-xl font-extrabold text-emerald-950">2. واجهة الأساتذة (الدخول بالكود الخاص)</h3>
-                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">
-                        مخصصة لكل أستاذ بعد تنزيله في المنصة من طرف المشرف واستلامه الكود الخاص بقسمه:
-                    </p>
-                    <ul class="mt-4 space-y-2 text-xs text-slate-700 font-medium">
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-600"></i> الدخول المباشر إلى قسمه وقائمة تلاميذه المعزولة عن بقية الأقسام.</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-600"></i> تسجيل عدد الألواح وحصص الحفظ والأحكام ونقاط الاختبار والقسط السنوي (الأثمان).</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-600"></i> تطبيق سلم التنقيط والهدف المرجعي المعتمد لقسمه تلقائياً مع طباعة الكشوف.</li>
-                    </ul>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">رمز دخول المشرف العام (الافتراضي: <code class="bg-slate-100 px-1.5 py-0.5 rounded text-emerald-900">ADMIN-2026</code>)</label>
+                    <input type="password" id="supervisor-pin-input" required placeholder="أدخل رمز المشرف..." class="w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-xl font-mono text-base font-bold text-center focus:ring-2 focus:ring-emerald-600 focus:outline-none">
                 </div>
-
-                <form onsubmit="handleTeacherPortalLogin(event)" class="mt-6 pt-5 border-t border-slate-100 space-y-3">
-                    <label class="block text-xs font-bold text-slate-700">الكود الخاص بالأستاذ (المسلّم من طرف المشرف)</label>
-                    <div class="flex gap-2">
-                        <input type="text" id="portal-teacher-code-input" required placeholder="مثال: MNR-4821" class="flex-1 px-4 py-2.5 bg-amber-50/50 border border-amber-300 rounded-xl font-mono text-sm font-extrabold uppercase tracking-wider text-emerald-950 focus:ring-2 focus:ring-amber-500 focus:outline-none">
-                        <button type="submit" class="px-5 py-2.5 bg-amber-500 hover:bg-amber-400 text-emerald-950 font-extrabold rounded-xl text-sm transition flex items-center gap-2 cursor-pointer shrink-0">
-                            <span>دخول الأستاذ</span>
-                            <i class="fa-solid fa-arrow-left"></i>
-                        </button>
-                    </div>
-                </form>
-            </div>
+                <button type="submit" class="w-full py-3 bg-emerald-900 hover:bg-emerald-800 text-white font-extrabold rounded-xl text-sm transition flex items-center justify-center gap-2 shadow-sm cursor-pointer">
+                    <span>دخول إلى لوحة المشرف</span>
+                    <i class="fa-solid fa-arrow-left text-amber-300"></i>
+                </button>
+            </form>
         </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- الواجهة 1: واجهة المشرف على المنصة (إدارة الأساتذة + إعدادات كل قسم على حدة) -->
+    <!-- الرابط 2: بوابة الأساتذة المستقلة (?portal=teachers) - عرض جميع الأساتذة والدخول بالكود -->
+    <!-- ===================================================================== -->
+    <section id="teachers-portal-view" class="no-print hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div class="text-center mb-8">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-100 text-amber-950 font-bold text-xs mb-3 border border-amber-300">
+                <i class="fa-solid fa-chalkboard-user text-amber-600"></i> البوابة الرقمية الخاصة بأساتذة مدرسة المنار القرآنية
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-emerald-950">فضاء الأساتذة والأقسام القرآنية</h2>
+            <p class="text-slate-600 mt-1.5 max-w-2xl mx-auto text-sm">
+                اختر بطاقة اسمك وقسمك من القائمة أدناه أو أدخل الكود الخاص بك مباشرة للولوج إلى مساحة التقييم الخاصة بقسمك.
+            </p>
+        </div>
+
+        <!-- شريط الدخول السريع بالكود مباشرة -->
+        <div class="max-w-xl mx-auto bg-white rounded-2xl shadow-sm border-2 border-amber-500/40 p-5 mb-8">
+            <form onsubmit="handleTeacherDirectCodeLogin(event)" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <div class="flex-1">
+                    <label class="block text-xs font-bold text-slate-700 mb-1">الدخول المباشر بالكود الخاص بالأستاذ:</label>
+                    <input type="text" id="direct-teacher-code-input" required placeholder="أدخل الكود الخاص بك (مثال: MNR-4821)" class="w-full px-4 py-2.5 bg-amber-50/60 border border-amber-300 rounded-xl font-mono text-sm font-extrabold uppercase tracking-wider text-emerald-950 focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                </div>
+                <button type="submit" class="sm:mt-5 px-6 py-2.5 bg-emerald-900 hover:bg-emerald-800 text-white font-extrabold rounded-xl text-sm transition flex items-center justify-center gap-2 cursor-pointer shrink-0">
+                    <span>دخول للمنصة</span>
+                    <i class="fa-solid fa-arrow-left text-amber-300"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- شبكة بطاقات جميع الأساتذة وأقسامهم المنزلة من طرف المشرف -->
+        <div class="mb-4 flex items-center justify-between">
+            <h3 class="text-base font-extrabold text-emerald-950 flex items-center gap-2">
+                <i class="fa-solid fa-users-rectangle text-emerald-700"></i> قائمة الأساتذة والأقسام المعتمدة في المدرسة
+            </h3>
+            <span id="teachers-portal-count-badge" class="text-xs font-bold bg-emerald-100 text-emerald-900 px-3 py-1 rounded-full">0 أستاذ</span>
+        </div>
+
+        <div id="teachers-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- يتم ملء بطاقات الأساتذة ديناميكياً -->
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- الواجهة 1: واجهة المشرف على المنصة (إدارة الأساتذة + روابط البوابتين + إعدادات كل قسم) -->
     <!-- ===================================================================== -->
     <section id="supervisor-dashboard-view" class="no-print hidden max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- بطاقة الروابط المباشرة المستقلة (رابط الأساتذة + رابط المشرف) -->
+        <div class="bg-gradient-to-l from-emerald-950 to-emerald-900 text-white rounded-2xl shadow-md border-2 border-amber-500/60 p-5">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4">
+                <div>
+                    <h2 class="text-base sm:text-lg font-extrabold text-amber-400 flex items-center gap-2">
+                        <i class="fa-solid fa-link"></i> الروابط المستقلة للمنصة (رابط خاص بالأساتذة + رابط خاص بالمشرف)
+                    </h2>
+                    <p class="text-xs text-emerald-100 mt-0.5">
+                        انسخ <strong>رابط الأساتذة</strong> وأرسله لجميع الأساتذة؛ حيث تظهر لهم أسماؤهم وأقسامهم ويكتفي كل أستاذ بإدخال كوده الخاص للولوج.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                <!-- رابط الأساتذة -->
+                <div class="bg-emerald-950/70 border border-amber-400/40 rounded-xl p-3.5">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="font-extrabold text-amber-300 flex items-center gap-1.5">
+                            <i class="fa-solid fa-chalkboard-user"></i> 1. الرابط الخاص بالأساتذة (يُرسل للأساتذة)
+                        </span>
+                        <span class="px-2 py-0.5 bg-amber-500 text-emerald-950 font-bold rounded text-[10px]">عام للأساتذة</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input type="text" id="shareable-teachers-url" readonly class="flex-1 px-3 py-2 bg-white/10 border border-white/20 rounded-lg font-mono text-emerald-100 text-left dir-ltr select-all focus:outline-none">
+                        <button type="button" onclick="copyPlatformLink('teachers')" class="px-3.5 py-2 bg-amber-500 hover:bg-amber-400 text-emerald-950 font-extrabold rounded-lg transition flex items-center gap-1.5 cursor-pointer shrink-0">
+                            <i class="fa-regular fa-copy"></i> نسخ الرابط
+                        </button>
+                    </div>
+                </div>
+
+                <!-- رابط المشرف -->
+                <div class="bg-emerald-950/70 border border-emerald-500/40 rounded-xl p-3.5">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="font-extrabold text-emerald-200 flex items-center gap-1.5">
+                            <i class="fa-solid fa-user-shield"></i> 2. الرابط الخاص بالمشرف على المنصة (للمشرف فقط)
+                        </span>
+                        <span class="px-2 py-0.5 bg-emerald-700 text-white font-bold rounded text-[10px]">إداري خاص</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input type="text" id="shareable-supervisor-url" readonly class="flex-1 px-3 py-2 bg-white/10 border border-white/20 rounded-lg font-mono text-emerald-100 text-left dir-ltr select-all focus:outline-none">
+                        <button type="button" onclick="copyPlatformLink('supervisor')" class="px-3.5 py-2 bg-teal-400 hover:bg-teal-300 text-emerald-950 font-extrabold rounded-lg transition flex items-center gap-1.5 cursor-pointer shrink-0">
+                            <i class="fa-regular fa-copy"></i> نسخ الرابط
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
 
         <!-- شريط ملخص لوحة المشرف -->
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -772,6 +809,36 @@
     </div>
 
     <!-- ===================================================================== -->
+    <!-- نافذة إدخال الكود الخاص عند اختيار بطاقة أستاذ في واجهة الأساتذة -->
+    <!-- ===================================================================== -->
+    <div id="teacher-card-login-modal" class="no-print hidden fixed inset-0 bg-slate-900/65 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden">
+            <div class="bg-emerald-950 text-white px-6 py-4 flex items-center justify-between border-b-2 border-amber-500">
+                <h3 class="text-base font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-key text-amber-400"></i> تأكيد الدخول إلى القسم
+                </h3>
+                <button onclick="closeTeacherCardLoginModal()" class="text-emerald-200 hover:text-white text-xl cursor-pointer">&times;</button>
+            </div>
+            <form onsubmit="handleSelectedTeacherCodeSubmit(event)" class="p-6 space-y-4 text-sm">
+                <input type="hidden" id="selected-login-teacher-id">
+                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 text-center">
+                    <p class="text-xs text-emerald-700 font-semibold">الأستاذ(ة)</p>
+                    <p id="modal-login-teacher-name" class="text-lg font-extrabold text-emerald-950 mt-0.5">-</p>
+                    <p id="modal-login-class-name" class="text-xs font-bold text-amber-800 mt-1">-</p>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">أدخل الكود الخاص بك للولوج إلى قسمك <span class="text-red-500">*</span></label>
+                    <input type="password" id="modal-teacher-secret-code" required placeholder="أدخل الكود المسلّم من المشرف..." class="w-full px-4 py-2.5 bg-amber-50/50 border border-amber-300 rounded-xl font-mono text-base font-extrabold uppercase text-center tracking-wider focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                </div>
+                <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+                    <button type="button" onclick="closeTeacherCardLoginModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-semibold cursor-pointer">إلغاء</button>
+                    <button type="submit" class="px-6 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white font-bold cursor-pointer">ولوج إلى القسم</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
     <!-- نافذة إعداد الربط السحابي (Firebase Firestore) -->
     <!-- ===================================================================== -->
     <div id="cloud-config-modal" class="no-print hidden fixed inset-0 bg-slate-900/65 backdrop-blur-xs z-50 flex items-center justify-center p-4">
@@ -987,6 +1054,7 @@
         let teachers = []; // مصفوفة الأساتذة وأقسامهم (بدون أي قسم افتراضي مسبق)
         let supervisorPin = 'ADMIN-2026';
         let schoolLogoDataUrl = '';
+        let portalModeFromUrl = 'teachers'; // 'supervisor' | 'teachers' (تُحدد تلقائياً من الرابط)
         let activeSession = { role: 'portal', teacherId: null }; // 'portal' | 'supervisor' | 'teacher'
         let selectedSupervisorTeacherId = null;
         let currentTab = 'main';
@@ -1013,6 +1081,7 @@
 
         // تهيئة التطبيق عند التحميل
         window.onload = function () {
+            detectPortalModeFromUrl();
             loadState();
             fillSuggestedCode();
             syncInterfaceView();
@@ -1021,15 +1090,34 @@
             initCloudFirebaseIfConfigured();
         };
 
-        function setPrintDate() {
-            const el = document.getElementById('print-date');
-            if (el) {
-                el.textContent = new Date().toLocaleDateString('ar-DZ', {
-                    year: 'numeric',
-                    month: '2-digit',
-                    day: '2-digit'
-                });
+        // تحديد نوع الرابط المفتوح: رابط المشرف (?portal=supervisor) أو رابط الأساتذة (?portal=teachers)
+        function detectPortalModeFromUrl() {
+            const params = new URLSearchParams(window.location.search);
+            const p = (params.get('portal') || '').toLowerCase();
+            if (p === 'supervisor' || p === 'admin') {
+                portalModeFromUrl = 'supervisor';
+            } else {
+                portalModeFromUrl = 'teachers';
             }
+        }
+
+        function buildPortalUrl(portalType) {
+            const url = new URL(window.location.href);
+            url.searchParams.set('portal', portalType);
+            return url.toString();
+        }
+
+        function copyPlatformLink(portalType) {
+            const link = buildPortalUrl(portalType);
+            const tempInput = document.createElement('input');
+            tempInput.value = link;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(portalType === 'teachers'
+                ? "تم نسخ رابط الأساتذة بنجاح — يمكنك إرساله الآن للأساتذة"
+                : "تم نسخ رابط المشرف الخاص بنجاح");
         }
 
         // الحصول على كائن الأستاذ/القسم النشط في واجهة الأستاذ
@@ -1109,7 +1197,7 @@
         }
 
         // =========================================================================
-        // تبديل الواجهات (بوابة الدخول / واجهة المشرف / واجهة الأستاذ)
+        // تبديل الواجهات (بوابة الأساتذة / بوابة المشرف / لوحة المشرف / فضاء الأستاذ)
         // =========================================================================
         function switchRolePortal(role, teacherId = null) {
             activeSession = { role, teacherId };
@@ -1121,27 +1209,28 @@
             activeSession = { role: 'portal', teacherId: null };
             saveState();
             syncInterfaceView();
-            showToast("تم تسجيل الخروج والعودة إلى بوابة الدخول الرئيسية");
+            showToast("تم تسجيل الخروج بنجاح");
         }
 
         function syncInterfaceView() {
-            const portalView = document.getElementById('portal-landing-view');
+            const supLoginView = document.getElementById('supervisor-login-view');
+            const teachersPortalView = document.getElementById('teachers-portal-view');
             const supView = document.getElementById('supervisor-dashboard-view');
             const teacherView = document.getElementById('teacher-workspace-view');
 
             const badge = document.getElementById('active-session-badge');
             const contextInfo = document.getElementById('header-context-info');
-            const btnNavPortal = document.getElementById('btn-nav-portal');
             const supActions = document.getElementById('supervisor-header-actions');
             const teacherActions = document.getElementById('teacher-header-actions');
 
-            portalView.classList.add('hidden');
+            supLoginView.classList.add('hidden');
+            teachersPortalView.classList.add('hidden');
             supView.classList.add('hidden');
             teacherView.classList.add('hidden');
-            btnNavPortal.classList.add('hidden');
             supActions.classList.add('hidden');
             teacherActions.classList.add('hidden');
 
+            // 1. جلسة المشرف النشطة
             if (activeSession.role === 'supervisor') {
                 supView.classList.remove('hidden');
                 supActions.classList.remove('hidden');
@@ -1151,12 +1240,13 @@
                 return;
             }
 
+            // 2. جلسة الأستاذ النشطة داخل قسمه
             if (activeSession.role === 'teacher') {
                 const t = getActiveTeacher();
                 if (t) {
                     teacherView.classList.remove('hidden');
                     teacherActions.classList.remove('hidden');
-                    badge.innerHTML = `<i class="fa-solid fa-chalkboard-user ml-1"></i>واجهة الأستاذ — كود: ${t.code}`;
+                    badge.innerHTML = `<i class="fa-solid fa-chalkboard-user ml-1"></i>واجهة الأستاذ — قسم: ${t.className}`;
                     contextInfo.innerHTML = `<span><i class="fa-solid fa-chalkboard-user text-amber-400 ml-1.5"></i>الأستاذ(ة): <strong class="text-white">${t.name}</strong></span> <span class="mx-2 text-emerald-400">|</span> <span><i class="fa-solid fa-users-rectangle text-amber-400 ml-1.5"></i>القسم: <strong class="text-white">${t.className}</strong></span>`;
 
                     document.getElementById('print-teacher-name').textContent = t.name;
@@ -1169,10 +1259,97 @@
                 }
             }
 
-            // بوابة الدخول الافتراضية
-            portalView.classList.remove('hidden');
-            badge.innerHTML = `<i class="fa-solid fa-door-open ml-1"></i>بوابة الدخول`;
-            contextInfo.innerHTML = `<i class="fa-solid fa-circle-nodes text-amber-400 ml-1.5"></i>اختر واجهة الدخول (واجهة المشرف أو واجهة الأستاذ بالكود الخاص)`;
+            // 3. عند عدم تسجيل الدخول: إظهار البوابة المطابقة للرابط المفتوح (رابط المشرف أو رابط الأساتذة)
+            if (portalModeFromUrl === 'supervisor') {
+                supLoginView.classList.remove('hidden');
+                badge.innerHTML = `<i class="fa-solid fa-user-shield ml-1"></i>بوابة المشرف`;
+                contextInfo.innerHTML = `<i class="fa-solid fa-lock text-amber-400 ml-1.5"></i>الرابط الإداري الخاص بالمشرف على المنصة`;
+            } else {
+                teachersPortalView.classList.remove('hidden');
+                badge.innerHTML = `<i class="fa-solid fa-chalkboard-user ml-1"></i>بوابة الأساتذة`;
+                contextInfo.innerHTML = `<i class="fa-solid fa-users-rectangle text-amber-400 ml-1.5"></i>اختر بطاقة اسمك أو أدخل الكود الخاص بك للولوج إلى قسمك`;
+                renderTeachersPortalCards();
+            }
+        }
+
+        // عرض جميع بطاقات الأساتذة في رابط الأساتذة (?portal=teachers)
+        function renderTeachersPortalCards() {
+            const grid = document.getElementById('teachers-cards-grid');
+            const countBadge = document.getElementById('teachers-portal-count-badge');
+            if (!grid) return;
+
+            if (countBadge) countBadge.textContent = `${teachers.length} أستاذ(ة)`;
+
+            if (teachers.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-500">
+                        <i class="fa-solid fa-hourglass-half text-3xl text-amber-500 mb-3"></i>
+                        <p class="font-bold text-slate-700">لم يتم تنزيل الأساتذة والأقسام في المنصة بعد من طرف المشرف.</p>
+                        <p class="text-xs mt-1">بمجرد قيام المشرف بتنزيل الأساتذة ستظهر بطاقات جميع الأساتذة وأقسامهم هنا تلقائياً.</p>
+                    </div>`;
+                return;
+            }
+
+            grid.innerHTML = teachers.map(t => {
+                const count = Array.isArray(t.students) ? t.students.length : 0;
+                return `
+                <div onclick="openTeacherCardLoginModal('${t.id}')" class="group bg-white rounded-2xl shadow-sm hover:shadow-md border-2 border-slate-200 hover:border-emerald-700 p-5 transition cursor-pointer flex flex-col justify-between">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-900 text-amber-400 flex items-center justify-center text-xl shrink-0 group-hover:scale-105 transition">
+                                <i class="fa-solid fa-chalkboard-user"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-extrabold text-base text-emerald-950 group-hover:text-emerald-800">${t.name}</h4>
+                                <p class="text-xs font-bold text-amber-700 mt-0.5">
+                                    <i class="fa-solid fa-users-rectangle ml-1"></i>${t.className}
+                                </p>
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded-lg text-xs font-bold">
+                            ${count} تلميذ
+                        </span>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-emerald-800">
+                        <span>اضغط لإدخال الكود الخاص والولوج</span>
+                        <span class="w-7 h-7 rounded-lg bg-emerald-50 group-hover:bg-emerald-800 group-hover:text-white flex items-center justify-center transition">
+                            <i class="fa-solid fa-key"></i>
+                        </span>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function openTeacherCardLoginModal(teacherId) {
+            const t = teachers.find(x => x.id === teacherId);
+            if (!t) return;
+            document.getElementById('selected-login-teacher-id').value = t.id;
+            document.getElementById('modal-login-teacher-name').textContent = t.name;
+            document.getElementById('modal-login-class-name').textContent = `القسم: ${t.className}`;
+            document.getElementById('modal-teacher-secret-code').value = '';
+            document.getElementById('teacher-card-login-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('modal-teacher-secret-code').focus(), 50);
+        }
+
+        function closeTeacherCardLoginModal() {
+            document.getElementById('teacher-card-login-modal').classList.add('hidden');
+        }
+
+        function handleSelectedTeacherCodeSubmit(e) {
+            e.preventDefault();
+            const teacherId = document.getElementById('selected-login-teacher-id').value;
+            const enteredCode = document.getElementById('modal-teacher-secret-code').value.trim().toUpperCase();
+            const t = teachers.find(x => x.id === teacherId);
+            if (!t) return;
+
+            if ((t.code || '').toUpperCase() !== enteredCode) {
+                showToast("الكود الخاص غير مطابق لهذا الأستاذ، يرجى التأكد والمحاولة مجدداً");
+                return;
+            }
+            closeTeacherCardLoginModal();
+            switchRolePortal('teacher', t.id);
+            showToast(`مرحباً بالأستاذ(ة) ${t.name} — قسم: ${t.className}`);
         }
 
         // =========================================================================
@@ -1190,15 +1367,15 @@
             showToast("مرحباً بك في واجهة المشرف على المنصة");
         }
 
-        function handleTeacherPortalLogin(e) {
+        function handleTeacherDirectCodeLogin(e) {
             e.preventDefault();
-            const code = document.getElementById('portal-teacher-code-input').value.trim().toUpperCase();
+            const code = document.getElementById('direct-teacher-code-input').value.trim().toUpperCase();
             const matched = teachers.find(t => (t.code || '').toUpperCase() === code);
             if (!matched) {
                 showToast("الكود المدخل غير صحيح، يرجى مراجعة المشرف على المنصة");
                 return;
             }
-            document.getElementById('portal-teacher-code-input').value = '';
+            document.getElementById('direct-teacher-code-input').value = '';
             switchRolePortal('teacher', matched.id);
             showToast(`مرحباً بالأستاذ(ة) ${matched.name} — قسم: ${matched.className}`);
         }
@@ -1324,6 +1501,11 @@
         }
 
         function renderSupervisorDashboard() {
+            const teachersUrlInput = document.getElementById('shareable-teachers-url');
+            const supUrlInput = document.getElementById('shareable-supervisor-url');
+            if (teachersUrlInput) teachersUrlInput.value = buildPortalUrl('teachers');
+            if (supUrlInput) supUrlInput.value = buildPortalUrl('supervisor');
+
             const totalStudents = teachers.reduce((acc, t) => acc + (Array.isArray(t.students) ? t.students.length : 0), 0);
             document.getElementById('sup-stat-teachers').textContent = teachers.length;
             document.getElementById('sup-stat-students').textContent = totalStudents;
