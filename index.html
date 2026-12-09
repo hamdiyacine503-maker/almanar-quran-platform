@@ -184,6 +184,11 @@
                         </button>
                     </div>
 
+                    <button id="btn-cloud-config" onclick="openCloudConfigModal()" title="ربط قاعدة البيانات السحابية Firebase (almanar-quran-app)" class="px-3 py-2 bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 border border-sky-400/40 font-bold rounded-xl text-sm transition flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-cloud"></i>
+                        <span id="cloud-status-label">ربط السحابة</span>
+                    </button>
+
                     <button id="btn-teacher-login" onclick="openTeacherLoginModal()" class="px-3.5 py-2 bg-white/15 hover:bg-white/25 text-amber-200 border border-amber-300/30 font-bold rounded-xl text-sm transition flex items-center gap-2 cursor-pointer">
                         <i class="fa-solid fa-right-to-bracket"></i>
                         <span>دخول بكود الأستاذ</span>
@@ -650,6 +655,60 @@
     </div>
 
     <!-- ===================================================================== -->
+    <!-- نافذة إعداد الربط السحابي (Firebase Firestore - almanar-quran-app) -->
+    <!-- ===================================================================== -->
+    <div id="cloud-config-modal" class="no-print hidden fixed inset-0 bg-slate-900/65 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-xl overflow-hidden">
+            <div class="bg-emerald-950 text-white px-6 py-4 flex items-center justify-between border-b-2 border-amber-500">
+                <h3 class="text-lg font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-cloud-arrow-up text-amber-400"></i> ربط المنصة بمشروع Firebase (almanar-quran-app)
+                </h3>
+                <button onclick="closeCloudConfigModal()" class="text-emerald-200 hover:text-white text-2xl cursor-pointer">&times;</button>
+            </div>
+            <form onsubmit="handleSaveCloudConfig(event)" class="p-6 space-y-4 text-sm">
+                <div class="bg-sky-50 border border-sky-200 rounded-xl p-3 text-xs text-sky-950 leading-relaxed">
+                    <strong>خطوة سريعة:</strong> من لوحة Firebase لمشروعك <code>almanar-quran-app</code>، فعّل <strong>Firestore Database</strong> ثم انسخ قيم <code>firebaseConfig</code> من إعدادات التطبيق (<code>&lt;/&gt;</code>) والصقها هنا:
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">apiKey <span class="text-red-500">*</span></label>
+                        <input type="text" id="fb-apiKey" required placeholder="AIzaSy..." class="w-full px-3 py-2 border border-slate-300 rounded-xl font-mono text-xs focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">projectId <span class="text-red-500">*</span></label>
+                        <input type="text" id="fb-projectId" required value="almanar-quran-app" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-mono text-xs focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">authDomain</label>
+                        <input type="text" id="fb-authDomain" value="almanar-quran-app.firebaseapp.com" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-mono text-xs focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">storageBucket</label>
+                        <input type="text" id="fb-storageBucket" value="almanar-quran-app.firebasestorage.app" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-mono text-xs focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">messagingSenderId</label>
+                        <input type="text" id="fb-messagingSenderId" placeholder="123456789" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-mono text-xs focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">appId</label>
+                        <input type="text" id="fb-appId" placeholder="1:123...:web:abc..." class="w-full px-3 py-2 border border-slate-300 rounded-xl font-mono text-xs focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                    </div>
+                </div>
+                <div class="pt-3 flex items-center justify-between border-t border-slate-100">
+                    <button type="button" onclick="disconnectCloudConfig()" class="px-3.5 py-2 rounded-xl border border-red-200 text-red-600 hover:bg-red-50 font-semibold text-xs cursor-pointer">
+                        فصل السحابة (العمل محلياً)
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="closeCloudConfigModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 font-semibold cursor-pointer">إلغاء</button>
+                        <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white font-bold shadow-sm cursor-pointer">حفظ ومزامنة السحابة</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
     <!-- نافذة التأكيد / التنبيهات المخصصة (بديل alert و confirm) -->
     <!-- ===================================================================== -->
     <div id="custom-dialog-modal" class="no-print hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
@@ -971,6 +1030,11 @@
         const STORAGE_KEY_TEACHERS = 'almanar_quran_teachers_v1';
         const STORAGE_KEY_SESSION = 'almanar_quran_session_v1';
         const STORAGE_KEY_LOGO = 'almanar_quran_school_logo_v1';
+        const STORAGE_KEY_FIREBASE_CFG = 'almanar_quran_firebase_cfg_v1';
+
+        // إعدادات الربط السحابي مع مشروع Firebase (almanar-quran-app)
+        let firebaseCloudConfig = null;
+        let cloudSyncState = { connected: false, db: null, docRef: null, unsubscribe: null, applyingRemote: false };
 
         function buildDefaultTeachers(baseStudents) {
             return [
@@ -992,61 +1056,86 @@
             renderSchoolLogo();
             renderAll();
             setPrintDate();
+            initCloudFirebaseIfConfigured();
         };
 
         function setPrintDate() {
-            const now = new Date();
-            document.getElementById('print-date').textContent = now.toLocaleDateString('ar-DZ', {
-                year: 'numeric', month: 'long', day: 'numeric'
-            });
+            const el = document.getElementById('print-date');
+            if (el) {
+                const now = new Date();
+                el.textContent = now.toLocaleDateString('ar-DZ', {
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit'
+                });
+            }
         }
 
-        // تحميل البيانات من localStorage أو استخدام الافتراضي
+        // تحميل الحالة المحفوظة محلياً أو تهيئة البيانات الافتراضية
         function loadState() {
             try {
                 const savedSettings = localStorage.getItem(STORAGE_KEY_SETTINGS);
-                const savedStudents = localStorage.getItem(STORAGE_KEY_STUDENTS);
-                const savedTeachers = localStorage.getItem(STORAGE_KEY_TEACHERS);
-                const savedSession = localStorage.getItem(STORAGE_KEY_SESSION);
+                settings = savedSettings
+                    ? { ...DEFAULT_SETTINGS, ...JSON.parse(savedSettings) }
+                    : JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+
                 const savedLogo = localStorage.getItem(STORAGE_KEY_LOGO);
+                schoolLogoDataUrl = typeof savedLogo === 'string' ? savedLogo : '';
 
-                settings = savedSettings ? { ...DEFAULT_SETTINGS, ...JSON.parse(savedSettings) } : JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
-                const baseStudents = savedStudents ? JSON.parse(savedStudents) : JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
-                schoolLogoDataUrl = savedLogo || '';
-
+                const savedTeachers = localStorage.getItem(STORAGE_KEY_TEACHERS);
                 if (savedTeachers) {
-                    teachers = JSON.parse(savedTeachers);
-                } else {
-                    teachers = buildDefaultTeachers(baseStudents);
+                    const parsedTeachers = JSON.parse(savedTeachers);
+                    if (Array.isArray(parsedTeachers) && parsedTeachers.length > 0) {
+                        teachers = parsedTeachers;
+                    }
+                }
+                if (!Array.isArray(teachers) || teachers.length === 0) {
+                    teachers = buildDefaultTeachers(DEFAULT_STUDENTS);
                 }
 
+                const savedSession = localStorage.getItem(STORAGE_KEY_SESSION);
                 if (savedSession) {
-                    activeSession = JSON.parse(savedSession);
+                    const parsedSession = JSON.parse(savedSession);
+                    if (parsedSession && (parsedSession.role === 'teacher' || parsedSession.role === 'admin')) {
+                        activeSession = parsedSession;
+                    }
                 }
 
-                // ربط القائمة النشطة بجلسة الأستاذ الحالية إن وجدت
                 if (activeSession.role === 'teacher' && activeSession.teacherId) {
-                    const currentTeacher = teachers.find(t => t.id === activeSession.teacherId);
-                    if (currentTeacher) {
-                        students = currentTeacher.students;
-                        return;
+                    const matchedTeacher = teachers.find(t => t.id === activeSession.teacherId);
+                    if (matchedTeacher && Array.isArray(matchedTeacher.students)) {
+                        students = matchedTeacher.students;
                     } else {
                         activeSession = { role: 'admin', teacherId: null };
                     }
                 }
 
-                // في وضع الإدارة أو الافتراضي، نعرض قسم الأستاذة الأول أو القائمة الرئيسية
-                students = teachers[0] ? teachers[0].students : baseStudents;
+                if (!Array.isArray(students) || students.length === 0) {
+                    const savedStudents = localStorage.getItem(STORAGE_KEY_STUDENTS);
+                    if (savedStudents) {
+                        const parsedStudents = JSON.parse(savedStudents);
+                        if (Array.isArray(parsedStudents) && parsedStudents.length > 0) {
+                            students = parsedStudents;
+                        }
+                    }
+                }
+
+                if (!Array.isArray(students) || students.length === 0) {
+                    students = teachers[0] && Array.isArray(teachers[0].students) && teachers[0].students.length > 0
+                        ? teachers[0].students
+                        : JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
+                }
             } catch (e) {
-                console.error("خطأ في قراءة التخزين المحلي:", e);
+                console.error("خطأ في تحميل الحالة المحلية:", e);
                 settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+                teachers = buildDefaultTeachers(DEFAULT_STUDENTS);
                 students = JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
-                teachers = buildDefaultTeachers(students);
                 activeSession = { role: 'admin', teacherId: null };
+                schoolLogoDataUrl = '';
             }
         }
 
-        // حفظ تلقائي في localStorage
+        // حفظ تلقائي في localStorage ومزامنة السحابة عند الاتصال
         function saveState() {
             try {
                 localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(settings));
@@ -1061,8 +1150,171 @@
                 localStorage.setItem(STORAGE_KEY_STUDENTS, JSON.stringify(students));
                 localStorage.setItem(STORAGE_KEY_TEACHERS, JSON.stringify(teachers));
                 localStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(activeSession));
+                if (!cloudSyncState.applyingRemote && cloudSyncState.connected) {
+                    pushStateToCloud();
+                }
             } catch (e) {
                 console.error("خطأ في الحفظ المحلي:", e);
+            }
+        }
+
+        // =========================================================================
+        // تكامل قاعدة البيانات السحابية Firebase Firestore
+        // =========================================================================
+        function updateCloudStatusBadge(text, isConnected) {
+            const label = document.getElementById('cloud-status-label');
+            const btn = document.getElementById('btn-cloud-config');
+            if (label) label.textContent = text;
+            if (btn) {
+                if (isConnected) {
+                    btn.className = "px-3 py-2 bg-emerald-500/25 hover:bg-emerald-500/35 text-emerald-200 border border-emerald-400/50 font-bold rounded-xl text-sm transition flex items-center gap-1.5 cursor-pointer";
+                } else {
+                    btn.className = "px-3 py-2 bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 border border-sky-400/40 font-bold rounded-xl text-sm transition flex items-center gap-1.5 cursor-pointer";
+                }
+            }
+        }
+
+        function openCloudConfigModal() {
+            const saved = localStorage.getItem(STORAGE_KEY_FIREBASE_CFG);
+            const cfg = saved ? JSON.parse(saved) : (firebaseCloudConfig || {});
+            document.getElementById('fb-apiKey').value = cfg.apiKey || '';
+            document.getElementById('fb-projectId').value = cfg.projectId || 'almanar-quran-app';
+            document.getElementById('fb-authDomain').value = cfg.authDomain || 'almanar-quran-app.firebaseapp.com';
+            document.getElementById('fb-storageBucket').value = cfg.storageBucket || 'almanar-quran-app.firebasestorage.app';
+            document.getElementById('fb-messagingSenderId').value = cfg.messagingSenderId || '';
+            document.getElementById('fb-appId').value = cfg.appId || '';
+            document.getElementById('cloud-config-modal').classList.remove('hidden');
+        }
+
+        function closeCloudConfigModal() {
+            document.getElementById('cloud-config-modal').classList.add('hidden');
+        }
+
+        async function handleSaveCloudConfig(e) {
+            e.preventDefault();
+            const cfg = {
+                apiKey: document.getElementById('fb-apiKey').value.trim(),
+                projectId: document.getElementById('fb-projectId').value.trim(),
+                authDomain: document.getElementById('fb-authDomain').value.trim(),
+                storageBucket: document.getElementById('fb-storageBucket').value.trim(),
+                messagingSenderId: document.getElementById('fb-messagingSenderId').value.trim(),
+                appId: document.getElementById('fb-appId').value.trim()
+            };
+            if (!cfg.apiKey || !cfg.projectId) {
+                showToast("يرجى إدخال apiKey و projectId على الأقل");
+                return;
+            }
+            localStorage.setItem(STORAGE_KEY_FIREBASE_CFG, JSON.stringify(cfg));
+            firebaseCloudConfig = cfg;
+            closeCloudConfigModal();
+            await initCloudFirebaseIfConfigured(true);
+        }
+
+        function disconnectCloudConfig() {
+            localStorage.removeItem(STORAGE_KEY_FIREBASE_CFG);
+            firebaseCloudConfig = null;
+            if (typeof cloudSyncState.unsubscribe === 'function') {
+                cloudSyncState.unsubscribe();
+            }
+            cloudSyncState = { connected: false, db: null, docRef: null, unsubscribe: null, applyingRemote: false };
+            updateCloudStatusBadge("ربط السحابة", false);
+            closeCloudConfigModal();
+            showToast("تم فصل الاتصال بالسحابة والاعتماد على التخزين المحلي");
+        }
+
+        async function initCloudFirebaseIfConfigured(showSuccessToast = false) {
+            try {
+                if (!firebaseCloudConfig) {
+                    const saved = localStorage.getItem(STORAGE_KEY_FIREBASE_CFG);
+                    if (saved) firebaseCloudConfig = JSON.parse(saved);
+                }
+                if (!firebaseCloudConfig || !firebaseCloudConfig.apiKey || !firebaseCloudConfig.projectId) {
+                    updateCloudStatusBadge("ربط السحابة", false);
+                    return;
+                }
+
+                updateCloudStatusBadge("جاري الربط...", false);
+                const [{ initializeApp, getApps }, { getFirestore, doc, setDoc, onSnapshot }] = await Promise.all([
+                    import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
+                    import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
+                ]);
+
+                const app = getApps().length ? getApps()[0] : initializeApp(firebaseCloudConfig);
+                const db = getFirestore(app);
+                const docRef = doc(db, "almanar_quran_platform", "main_workspace");
+
+                if (typeof cloudSyncState.unsubscribe === 'function') {
+                    cloudSyncState.unsubscribe();
+                }
+
+                const unsubscribe = onSnapshot(docRef, (snap) => {
+                    if (!snap.exists()) {
+                        pushStateToCloud();
+                        return;
+                    }
+                    const remote = snap.data() || {};
+                    cloudSyncState.applyingRemote = true;
+                    try {
+                        if (remote.settings) {
+                            settings = { ...DEFAULT_SETTINGS, ...remote.settings };
+                            localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(settings));
+                        }
+                        if (Array.isArray(remote.teachers) && remote.teachers.length > 0) {
+                            teachers = remote.teachers;
+                            localStorage.setItem(STORAGE_KEY_TEACHERS, JSON.stringify(teachers));
+                            if (activeSession.role === 'teacher' && activeSession.teacherId) {
+                                const currentT = teachers.find(t => t.id === activeSession.teacherId);
+                                if (currentT) students = currentT.students;
+                            } else if (teachers[0]) {
+                                students = teachers[0].students;
+                            }
+                            localStorage.setItem(STORAGE_KEY_STUDENTS, JSON.stringify(students));
+                        }
+                        if (typeof remote.schoolLogoDataUrl === 'string') {
+                            schoolLogoDataUrl = remote.schoolLogoDataUrl;
+                            if (schoolLogoDataUrl) {
+                                localStorage.setItem(STORAGE_KEY_LOGO, schoolLogoDataUrl);
+                            } else {
+                                localStorage.removeItem(STORAGE_KEY_LOGO);
+                            }
+                        }
+                        syncSettingsUI();
+                        syncSessionUI();
+                        renderSchoolLogo();
+                        renderAll();
+                    } finally {
+                        cloudSyncState.applyingRemote = false;
+                    }
+                }, (err) => {
+                    console.error("خطأ في المزامنة السحابية:", err);
+                    updateCloudStatusBadge("خطأ السحابة", false);
+                });
+
+                cloudSyncState = { connected: true, db, docRef, setDoc, unsubscribe, applyingRemote: false };
+                updateCloudStatusBadge("متصل بالسحابة", true);
+                if (showSuccessToast) {
+                    showToast("تم الربط بنجاح مع Firebase ومزامنة البيانات");
+                }
+            } catch (err) {
+                console.error("تعذر تهيئة Firebase:", err);
+                updateCloudStatusBadge("ربط السحابة", false);
+                if (showSuccessToast) {
+                    showToast("تحقق من بيانات إعداد Firebase ثم أعد المحاولة");
+                }
+            }
+        }
+
+        async function pushStateToCloud() {
+            if (!cloudSyncState.connected || !cloudSyncState.docRef || !cloudSyncState.setDoc) return;
+            try {
+                await cloudSyncState.setDoc(cloudSyncState.docRef, {
+                    updatedAt: new Date().toISOString(),
+                    settings,
+                    teachers,
+                    schoolLogoDataUrl
+                }, { merge: true });
+            } catch (err) {
+                console.error("تعذر إرسال التحديث للسحابة:", err);
             }
         }
 
@@ -1096,6 +1348,9 @@
                 } catch (err) {
                     console.error("تعذر حفظ الشعار في التخزين المحلي:", err);
                 }
+                if (cloudSyncState.connected) {
+                    pushStateToCloud();
+                }
                 renderSchoolLogo();
                 showToast("تم رفع وحفظ شعار المدرسة بنجاح (خاص بالمشرف)");
             };
@@ -1117,6 +1372,9 @@
                 localStorage.removeItem(STORAGE_KEY_LOGO);
             } catch (err) {
                 console.error("خطأ في حذف الشعار:", err);
+            }
+            if (cloudSyncState.connected) {
+                pushStateToCloud();
             }
             renderSchoolLogo();
             showToast("تمت إزالة الشعار المرفوع واستعادة الشعار الافتراضي");
