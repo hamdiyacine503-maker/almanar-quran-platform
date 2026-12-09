@@ -1033,6 +1033,16 @@
         const STORAGE_KEY_FIREBASE_CFG = 'almanar_quran_firebase_cfg_v1';
 
         // إعدادات الربط السحابي مع مشروع Firebase (almanar-quran-app)
+        const DEFAULT_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyCwssY0KJ7IUatFarGzAl-Ys9a58LJocE4",
+            authDomain: "almanar-quran-app.firebaseapp.com",
+            databaseURL: "https://almanar-quran-app-default-rtdb.europe-west1.firebasedatabase.app",
+            projectId: "almanar-quran-app",
+            storageBucket: "almanar-quran-app.firebasestorage.app",
+            messagingSenderId: "695882884589",
+            appId: "1:695882884589:web:e617f2bc3e7eb1df0ef3e4",
+            measurementId: "G-FE0GNQHEBT"
+        };
         let firebaseCloudConfig = null;
         let cloudSyncState = { connected: false, db: null, docRef: null, unsubscribe: null, applyingRemote: false };
 
@@ -1176,7 +1186,7 @@
 
         function openCloudConfigModal() {
             const saved = localStorage.getItem(STORAGE_KEY_FIREBASE_CFG);
-            const cfg = saved ? JSON.parse(saved) : (firebaseCloudConfig || {});
+            const cfg = saved ? JSON.parse(saved) : (firebaseCloudConfig || DEFAULT_FIREBASE_CONFIG);
             document.getElementById('fb-apiKey').value = cfg.apiKey || '';
             document.getElementById('fb-projectId').value = cfg.projectId || 'almanar-quran-app';
             document.getElementById('fb-authDomain').value = cfg.authDomain || 'almanar-quran-app.firebaseapp.com';
@@ -1226,7 +1236,11 @@
             try {
                 if (!firebaseCloudConfig) {
                     const saved = localStorage.getItem(STORAGE_KEY_FIREBASE_CFG);
-                    if (saved) firebaseCloudConfig = JSON.parse(saved);
+                    if (saved) {
+                        firebaseCloudConfig = JSON.parse(saved);
+                    } else {
+                        firebaseCloudConfig = { ...DEFAULT_FIREBASE_CONFIG };
+                    }
                 }
                 if (!firebaseCloudConfig || !firebaseCloudConfig.apiKey || !firebaseCloudConfig.projectId) {
                     updateCloudStatusBadge("ربط السحابة", false);
