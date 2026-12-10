@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>منصة مدرسة المنار القرآنية - تقييم التلاميذ والأقساط</title>
+    <title>ابتدائية المنار القرآنية ذكور - تقييم التلاميذ والأقساط</title>
     <!-- استيراد خط Tajawal و Cairo من Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -118,7 +118,7 @@
                 </div>
                 <div>
                     <h1 class="text-xl font-bold text-emerald-900">الجمهورية الجزائرية الديمقراطية الشعبية</h1>
-                    <h2 class="text-lg font-bold text-emerald-800">ابتدائية المنارالقرآنية ذكور</h2>
+                    <h2 class="text-lg font-bold text-emerald-800">ابتدائية المنار القرآنية ذكور</h2>
                     <p class="text-sm text-slate-700 mt-1">القسم: <span id="print-class-name" class="font-bold">-</span> | الأستاذ(ة): <span id="print-teacher-name" class="font-bold">-</span></p>
                 </div>
             </div>
@@ -2758,10 +2758,10 @@
                     m.scoreQata.toFixed(2), m.scoreMudawama.toFixed(2), m.scoreHifz.toFixed(2), m.scoreAhkam.toFixed(2), m.continuousTotal.toFixed(2),
                     m.examHifzTotal.toFixed(2), m.examTajweedTotal.toFixed(2), m.finalTotal20.toFixed(2), m.finalAvg10.toFixed(2),
                     s.qist.startSurah, s.qist.startAyah, s.qist.endSurah, s.qist.endAyah, s.qist.athman
-                ].map(v => `"${v}"`).join(',');
+                ].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';');
             });
 
-            const csvContent = "\uFEFF" + [headers.join(','), ...rows].join('\n');
+            const csvContent = "\uFEFFsep=;\n" + [headers.map(h => `"${h}"`).join(';'), ...rows].join('\n');
             const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
