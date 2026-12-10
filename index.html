@@ -118,7 +118,7 @@
                 </div>
                 <div>
                     <h1 class="text-xl font-bold text-emerald-900">الجمهورية الجزائرية الديمقراطية الشعبية</h1>
-                    <h2 class="text-lg font-bold text-emerald-800">مدرسة المنار القرآنية</h2>
+                    <h2 class="text-lg font-bold text-emerald-800">ابتدائية المنارالقرآنية ذكور</h2>
                     <p class="text-sm text-slate-700 mt-1">القسم: <span id="print-class-name" class="font-bold">-</span> | الأستاذ(ة): <span id="print-teacher-name" class="font-bold">-</span></p>
                 </div>
             </div>
@@ -149,7 +149,7 @@
                     </div>
                     <div>
                         <div class="flex flex-wrap items-center gap-2">
-                            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">ابتدائية المنار القرآنية ذكـور</h1>
+                            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">مدرسة المنار القرآنية</h1>
                             <span class="px-2.5 py-0.5 text-xs font-bold bg-amber-500 text-emerald-950 rounded-full shadow-sm">منصة التقييم والأقساط</span>
                             <span id="active-session-badge" class="px-2.5 py-0.5 text-xs font-bold bg-emerald-950/80 text-amber-300 border border-amber-400/40 rounded-full">
                                 <i class="fa-solid fa-chalkboard-user ml-1"></i>بوابة الأساتذة
@@ -1060,7 +1060,8 @@
         let currentTab = 'main';
 
         const STORAGE_KEY_TEACHERS = 'almanar_quran_teachers_v2';
-        const STORAGE_KEY_SESSION = 'almanar_quran_session_v2';
+        const STORAGE_KEY_SESSION_SUPERVISOR = 'almanar_quran_session_supervisor_v2';
+        const STORAGE_KEY_SESSION_TEACHER = 'almanar_quran_session_teacher_v2';
         const STORAGE_KEY_LOGO = 'almanar_quran_school_logo_v2';
         const STORAGE_KEY_SUP_PIN = 'almanar_quran_supervisor_pin_v2';
         const STORAGE_KEY_FIREBASE_CFG = 'almanar_quran_firebase_cfg_v2';
@@ -1101,6 +1102,14 @@
             }
         }
 
+        function setPrintDate() {
+            const printDateEl = document.getElementById('print-date');
+            if (printDateEl) {
+                const now = new Date();
+                printDateEl.textContent = now.toLocaleDateString('ar-DZ', { year: 'numeric', month: '2-digit', day: '2-digit' });
+            }
+        }
+
         function buildPortalUrl(portalType) {
             const url = new URL(window.location.href);
             url.searchParams.set('portal', portalType);
@@ -1138,7 +1147,7 @@
             return t && Array.isArray(t.students) ? t.students : [];
         }
 
-        // تحميل الحالة المحفوظة محلياً
+        // تحميل الحالة المحفوظة محلياً مع فصل تام بين جلسة المشرف وجلسة الأساتذة
         function loadState() {
             try {
                 const savedPin = localStorage.getItem(STORAGE_KEY_SUP_PIN);
@@ -1163,16 +1172,25 @@
                     selectedSupervisorTeacherId = teachers[0].id;
                 }
 
-                const savedSession = localStorage.getItem(STORAGE_KEY_SESSION);
-                if (savedSession) {
-                    const parsedSession = JSON.parse(savedSession);
-                    if (parsedSession && ['portal', 'supervisor', 'teacher'].includes(parsedSession.role)) {
-                        if (parsedSession.role === 'teacher') {
-                            const exists = teachers.some(t => t.id === parsedSession.teacherId);
-                            activeSession = exists ? parsedSession : { role: 'portal', teacherId: null };
-                        } else {
-                            activeSession = parsedSession;
-                        }
+                // استعادة الجلسة المناسبة حصراً للرابط المفتوح (بدون تداخل بين الرابطين)
+                if (portalModeFromUrl === 'supervisor') {
+                    const savedSupSession = localStorage.getItem(STORAGE_KEY_SESSION_SUPERVISOR);
+                    const parsedSup = savedSupSession ? JSON.parse(savedSupSession) : null;
+                    if (parsedSup && parsedSup.role === 'supervisor') {
+                        activeSession = { role: 'supervisor', teacherId: null };
+                    } else if (parsedSup && parsedSup.role === 'teacher' && teachers.some(t => t.id === parsedSup.teacherId)) {
+                        activeSession = parsedSup;
+                    } else {
+                        activeSession = { role: 'portal', teacherId: null };
+                    }
+                } else {
+                    // رابط الأساتذة (?portal=teachers): لا يدخل أبداً إلى واجهة المشرف حتى لو كان المشرف مسجلاً في نفس المتصفح
+                    const savedTeacherSession = localStorage.getItem(STORAGE_KEY_SESSION_TEACHER);
+                    const parsedTeacher = savedTeacherSession ? JSON.parse(savedTeacherSession) : null;
+                    if (parsedTeacher && parsedTeacher.role === 'teacher' && teachers.some(t => t.id === parsedTeacher.teacherId)) {
+                        activeSession = parsedTeacher;
+                    } else {
+                        activeSession = { role: 'portal', teacherId: null };
                     }
                 }
             } catch (e) {
@@ -1186,7 +1204,11 @@
         function saveState() {
             try {
                 localStorage.setItem(STORAGE_KEY_TEACHERS, JSON.stringify(teachers));
-                localStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(activeSession));
+                if (portalModeFromUrl === 'supervisor') {
+                    localStorage.setItem(STORAGE_KEY_SESSION_SUPERVISOR, JSON.stringify(activeSession));
+                } else {
+                    localStorage.setItem(STORAGE_KEY_SESSION_TEACHER, JSON.stringify(activeSession));
+                }
                 localStorage.setItem(STORAGE_KEY_SUP_PIN, supervisorPin);
                 if (!cloudSyncState.applyingRemote && cloudSyncState.connected) {
                     pushStateToCloud();
@@ -1200,13 +1222,21 @@
         // تبديل الواجهات (بوابة الأساتذة / بوابة المشرف / لوحة المشرف / فضاء الأستاذ)
         // =========================================================================
         function switchRolePortal(role, teacherId = null) {
+            if (role === 'supervisor' && portalModeFromUrl !== 'supervisor') {
+                return;
+            }
             activeSession = { role, teacherId };
             saveState();
             syncInterfaceView();
         }
 
         function logoutSession() {
-            activeSession = { role: 'portal', teacherId: null };
+            if (portalModeFromUrl === 'supervisor' && activeSession.role === 'teacher') {
+                // إذا كان المشرف يعاين كشف أستاذ يعود مباشرة للوحة المشرف
+                activeSession = { role: 'supervisor', teacherId: null };
+            } else {
+                activeSession = { role: 'portal', teacherId: null };
+            }
             saveState();
             syncInterfaceView();
             showToast("تم تسجيل الخروج بنجاح");
@@ -1230,8 +1260,8 @@
             supActions.classList.add('hidden');
             teacherActions.classList.add('hidden');
 
-            // 1. جلسة المشرف النشطة
-            if (activeSession.role === 'supervisor') {
+            // 1. جلسة المشرف النشطة (فقط عند فتح رابط المشرف ?portal=supervisor)
+            if (portalModeFromUrl === 'supervisor' && activeSession.role === 'supervisor') {
                 supView.classList.remove('hidden');
                 supActions.classList.remove('hidden');
                 badge.innerHTML = `<i class="fa-solid fa-user-shield ml-1"></i>واجهة المشرف العام`;
